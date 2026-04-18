@@ -125,7 +125,11 @@ func (p *PassConfig) BuildStandardBarCode(value, altText string) {
 }
 
 func (p *PassConfig) BuildCustomBarCodes(codes []map[string]string) {
-	p.barCodes = []any{codes}
+	barCodes := make([]any, len(codes))
+	for i, code := range codes {
+		barCodes[i] = code
+	}
+	p.barCodes = barCodes
 }
 
 func (p *PassConfig) BuildAndSignPass() ([]byte, error) {
@@ -146,6 +150,7 @@ func (p *PassConfig) buildPassJSON() error {
 	jsonPass.TeamIdentifier = p.teamIdentifier
 	jsonPass.WebServiceURL = p.webServiceURL
 	jsonPass.AuthenticationToken = p.authenticationToken
+	jsonPass.BarCodes = p.barCodes
 
 	jsonPass.Description = p.Description
 	jsonPass.LogoText = p.LogoText
