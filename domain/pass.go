@@ -14,5 +14,6 @@ type JSONPass struct {
 	ForegroundColor     string         `json:"foregroundColor"`
 	BackgroundColor     string         `json:"backgroundColor"`
 	LabelColor          string         `json:"labelColor"`
+	BarCodes            []any          `json:"barcodes"`
 	StoreCard           map[string]any `json:"storeCard"`
 }
