@@ -15,13 +15,6 @@ import (
 	"go.mozilla.org/pkcs7"
 )
 
-const (
-	TierInsider = "Insider"
-	TierVIM     = "VIM"
-	TierAdAstra = "Ad Astra"
-	NonValid    = "--"
-)
-
 type PassService interface {
 	BuildAndSignPass() ([]byte, error)
 	buildPassJSON() error
@@ -255,17 +248,4 @@ func (p *PassConfig) buildZip(files map[string][]byte, signature []byte) ([]byte
 		return nil, err
 	}
 	return buf.Bytes(), nil
-}
-
-func (p *PassConfig) GetCustomerTier(cycle int) string {
-	if cycle >= 1 && cycle < 3 {
-		return TierInsider
-	}
-	if cycle >= 3 && cycle < 6 {
-		return TierVIM
-	}
-	if cycle >= 6 {
-		return TierAdAstra
-	}
-	return NonValid
 }

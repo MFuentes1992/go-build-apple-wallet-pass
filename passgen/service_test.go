@@ -9,7 +9,6 @@ import (
 	"testing"
 
 	"github.com/MFuentes1992/go-build-apple-wallet-pass/domain"
-	"github.com/stretchr/testify/assert"
 )
 
 func newTestPassConfig() *PassConfig {
@@ -408,54 +407,5 @@ func TestBuildPassJSON_StoreCardStructure(t *testing.T) {
 		if _, ok := storeCard[k]; !ok {
 			t.Errorf("storeCard missing key %q", k)
 		}
-	}
-}
-
-func TestCustomerTierConversion(t *testing.T) {
-	pc := newTestPassConfig()
-	tests := map[string]struct {
-		cycle        int
-		expectedTier string
-	}{
-		"Initial cycle maps to Insider": {
-			cycle:        1,
-			expectedTier: "Insider",
-		},
-		"Second cycle maps to Insider": {
-			cycle:        2,
-			expectedTier: "Insider",
-		},
-		"Third cycle maps to VIM": {
-			cycle:        3,
-			expectedTier: "VIM",
-		},
-		"fourth cycle maps to VIM": {
-			cycle:        4,
-			expectedTier: "VIM",
-		},
-		"fifth cycle maps to VIM": {
-			cycle:        5,
-			expectedTier: "VIM",
-		},
-		"10th cycle maps to Ad Astra": {
-			cycle:        10,
-			expectedTier: "Ad Astra",
-		},
-
-		"Zero cycles maps to hyphen": {
-			cycle:        0,
-			expectedTier: "--",
-		},
-		"Non valid cycle returns hyphen": {
-			cycle:        -1,
-			expectedTier: "--",
-		},
-	}
-
-	for tName, test := range tests {
-		t.Run(tName, func(t *testing.T) {
-			level := pc.GetCustomerTier(test.cycle)
-			assert.Equal(t, test.expectedTier, level)
-		})
 	}
 }
