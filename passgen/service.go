@@ -102,16 +102,53 @@ func (p *PassConfig) SetCustomBackFields(backFields []map[string]any) {
 	p.customBackFields = backFields
 }
 
+// SetImgLogo sets the 1x logo. Use SetImgLogo2x and SetImgLogo3x for Retina screens.
 func (p *PassConfig) SetImgLogo(blob []byte) {
 	p.files["logo.png"] = blob
 }
 
+func (p *PassConfig) SetImgLogo2x(blob []byte) {
+	p.setScaledImg("logo@2x.png", blob)
+}
+
+func (p *PassConfig) SetImgLogo3x(blob []byte) {
+	p.setScaledImg("logo@3x.png", blob)
+}
+
+// SetImgIcon sets the 1x icon. Use SetImgIcon2x and SetImgIcon3x for Retina screens.
 func (p *PassConfig) SetImgIcon(blob []byte) {
 	p.files["icon.png"] = blob
 }
 
+func (p *PassConfig) SetImgIcon2x(blob []byte) {
+	p.setScaledImg("icon@2x.png", blob)
+}
+
+func (p *PassConfig) SetImgIcon3x(blob []byte) {
+	p.setScaledImg("icon@3x.png", blob)
+}
+
+// SetImgStrip sets the 1x strip. Use SetImgStrip2x and SetImgStrip3x for Retina screens.
 func (p *PassConfig) SetImgStrip(blob []byte) {
 	p.files["strip.png"] = blob
+}
+
+func (p *PassConfig) SetImgStrip2x(blob []byte) {
+	p.setScaledImg("strip@2x.png", blob)
+}
+
+func (p *PassConfig) SetImgStrip3x(blob []byte) {
+	p.setScaledImg("strip@3x.png", blob)
+}
+
+// setScaledImg adds an optional image. An empty blob removes it, so the pass
+// never ships an empty file that Wallet would pick over a usable scale.
+func (p *PassConfig) setScaledImg(name string, blob []byte) {
+	if len(blob) == 0 {
+		delete(p.files, name)
+		return
+	}
+	p.files[name] = blob
 }
 
 func (p *PassConfig) BuildStandardBarCode(value, altText string) {
